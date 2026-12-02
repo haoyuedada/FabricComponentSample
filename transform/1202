@@ -1,0 +1,4 @@
+1、进入react_native_svg库的svg组件demo页面，查看{"width":30,"height":60,"color":"red","fill":"red","viewBox":"0 0 100 100"},测试窗口  
+2、查看{"width":90,"height":60,"color":"green","fill":"green","viewBox":"0 0 200 100"},测试窗口  
+3、查看{"width":90,"height":60,"color":"green","fill":"green","viewBox":"-20 -20 200 100"},测试窗口  
+4、与IOS比较查看是否存在差异
