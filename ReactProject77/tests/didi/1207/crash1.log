@@ -1,0 +1,38 @@
+Process name:com.sdu.didi.hmos.psnger
+App running unique id:8656939759587906663
+Process life time:2846s
+Process Memory(kB): 921772(Rss)
+Device Memory(kB): Total 11937672, Free 497312, Available 3979264
+Log source:processdump
+Reason:Signal:SIGSEGV(SEGV_MAPERR)@000000000000000000  probably caused by NULL pointer dereference
+Fault thread info:
+Tid:62774, Name:idi.hmos.psnger
+#00 std::__n1::__hash_table<std::__n1::__hash_value_type<int, std::__n1::shared_ptr<facebook::react::ShadowNode const>>, std::__n1::__unordered_map_hasher<int, std::__n1::__hash_value_type<int, std::__n1::shared_ptr<facebook::react::ShadowNode const>>, std::__n1::hash<int>, std::__n1::equal_to<int>, true>, std::__n1::__unordered_map_equal<int, std::__n1::__hash_value_type<int, std::__n1::shared_ptr<facebook::react::ShadowNode const>>, std::__n1::equal_to<int>, std::__n1::hash<int>, true>, std::__n1::allocator<std::__n1::__hash_value_type<int, std::__n1::shared_ptr<facebook::react::ShadowNode const>>>>::remove(std::__n1::__hash_const_iterator<std::__n1::__hash_node<std::__n1::__hash_value_type<int, std::__n1::shared_ptr<facebook::react::ShadowNode const>>, void*>*>) at (/Users/didi/Documents/harmony/command-line-tools/sdk/default/openharmony/native/llvm/bin/../include/libcxx-ohos/include/c++/v1/__hash_table:2468)
+#01 erase at (/Users/didi/Documents/harmony/command-line-tools/sdk/default/openharmony/native/llvm/bin/../include/libcxx-ohos/include/c++/v1/__hash_table:2403)
+erase at (/Users/didi/Documents/harmony/command-line-tools/sdk/default/openharmony/native/llvm/bin/../include/libcxx-ohos/include/c++/v1/unordered_map:1358)
+reanimated::PropsRegistry::handleNodeRemovals(facebook::react::RootShadowNode const&) at (/Users/didi/harmony/com.sdu.didi.hmos.psnger/20261126-105058/project/app/oh_modules/@didi-wyc/react-native-reanimated/src/main/cpp/Common/cpp/reanimated/Fabric/PropsRegistry.cpp:58)
+#02 reanimated::ReanimatedMountHook::shadowTreeDidMount(std::__n1::shared_ptr<facebook::react::RootShadowNode const> const&, double) at (/Users/didi/harmony/com.sdu.didi.hmos.psnger/20261126-105058/project/app/oh_modules/@didi-wyc/react-native-reanimated/src/main/cpp/Common/cpp/reanimated/Fabric/ReanimatedMountHook.cpp:38)
+#03 facebook::react::UIManager::reportMount(int) const at (/Users/didi/harmony/com.sdu.didi.hmos.psnger/20261126-105058/project/app/oh_modules/@didi-wyc/react-native-openharmony/src/main/cpp/third-party/rn/ReactCommon/react/renderer/uimanager/UIManager.cpp:713)
+#04 void folly::detail::function::call_<rnoh::SchedulerDelegate::reportMount(std::__n1::vector<facebook::react::ShadowViewMutation, std::__n1::allocator<facebook::react::ShadowViewMutation>> const&)::$_0, true, false, void>(folly::detail::function::Data&) at (ld-temp.o:0)
+#05 pc 0000000000101b04 /data/storage/el1/bundle/libs/arm64/librnoh_core.so(rnoh::EventLoopTaskRunner::executeTask()+100)(6b29b10f5c016a1b1921192866680a7fb32de2c9)
+#06 pc 00000000000ac1fc /data/storage/el1/bundle/libs/arm64/librnoh_core.so(rnoh::NapiTaskRunner::executeTask()+164)(6b29b10f5c016a1b1921192866680a7fb32de2c9)
+#07 pc 000000000001bd10 /system/lib64/platformsdk/libuv.so(uv__async_io+536)(1c53bd60b8171b1279278a07dded0a41)
+#08 pc 0000000000031d84 /system/lib64/platformsdk/libuv.so(uv__io_poll+1300)(1c53bd60b8171b1279278a07dded0a41)
+#09 pc 000000000001ce68 /system/lib64/platformsdk/libuv.so(uv_run+1004)(1c53bd60b8171b1279278a07dded0a41)
+#10 pc 000000000007b3d8 /system/lib64/platformsdk/libruntime.z.so(OHOS::AbilityRuntime::OHOSLoopHandler::OnTriggered()+104)(4ec574ded1b5f2065539a7624da769af)
+#11 pc 0000000000035b54 /system/lib64/chipset-sdk-sp/libeventhandler.z.so(ad44d91c7c283d27a03063e828e67045)
+#12 pc 0000000000016220 /system/lib64/chipset-sdk-sp/libeventhandler.z.so(OHOS::AppExecFwk::(anonymous namespace)::EventRunnerImpl::Run()+2400)(ad44d91c7c283d27a03063e828e67045)
+#13 pc 000000000004139c /system/lib64/chipset-sdk-sp/libeventhandler.z.so(OHOS::AppExecFwk::EventRunner::Run()+380)(ad44d91c7c283d27a03063e828e67045)
+#14 pc 00000000000db878 /system/lib64/platformsdk/libappkit_native.z.so(OHOS::AppExecFwk::MainThread::Start()+240)(489babb52d616acbbdf917831c2bec77)
+#15 pc 000000000000b62c /system/lib64/appspawn/appspawn/libappspawn_ace.z.so(RunChildProcessor(AppSpawnContent*, AppSpawnClient*)+796)(d7d1e2fab558b77397c07ac0513dfb02)
+#16 pc 000000000000d574 /system/bin/appspawn(AppSpawnChild+512)(58350d4c01ae4a6ff40b9b381282993d)
+#17 pc 000000000001bdcc /system/bin/appspawn(ProcessPreFork+3260)(58350d4c01ae4a6ff40b9b381282993d)
+#18 pc 000000000001aa24 /system/bin/appspawn(ProcessSpawnReqMsg+2548)(58350d4c01ae4a6ff40b9b381282993d)
+#19 pc 00000000000176c4 /system/bin/appspawn(OnReceiveRequest+648)(58350d4c01ae4a6ff40b9b381282993d)
+#20 pc 00000000000179d8 /system/lib64/chipset-sdk-sp/libbegetutil.z.so(HandleRecvMsg_+384)(70d3b31b9f999f9504c4e4c18eb85c94)
+#21 pc 00000000000172f0 /system/lib64/chipset-sdk-sp/libbegetutil.z.so(HandleStreamEvent_+152)(70d3b31b9f999f9504c4e4c18eb85c94)
+#22 pc 0000000000014504 /system/lib64/chipset-sdk-sp/libbegetutil.z.so(ProcessEvent+600)(70d3b31b9f999f9504c4e4c18eb85c94)
+#23 pc 0000000000013ef0 /system/lib64/chipset-sdk-sp/libbegetutil.z.so(RunLoop_.llvm.7967780321040817301+680)(70d3b31b9f999f9504c4e4c18eb85c94)
+#24 pc 0000000000013f90 /system/bin/appspawn(AppSpawnRun+212)(58350d4c01ae4a6ff40b9b381282993d)
+#25 pc 0000000000011508 /system/bin/appspawn(main+1088)(58350d4c01ae4a6ff40b9b381282993d)
+#26 pc 00000000000b398c /system/lib/ld-musl-aarch64.so.1(libc_start_main_stage2+80)(5ad1add472175c39576402778ef19eac)
