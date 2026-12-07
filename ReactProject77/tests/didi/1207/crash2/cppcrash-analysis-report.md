@@ -212,6 +212,29 @@
 
 `removableShadowNodes_` 无锁并发写已被真机实测证明为可触发、可崩溃的活跃数据竞争；上游补丁 `dba66ed`（`markNodeAsRemovable`/`unmarkNodeAsRemovable` 加锁 + `handleNodeRemovals` 拷贝-交换）是该竞争的完整修复。
 
+## 修复验证（ReactProject77 真机，2026-12-07）
+
+按上游 `dba66ed`（PR [#8005](https://github.com/software-mansion/react-native-reanimated/pull/8005)，修复 issue [#8001](https://github.com/software-mansion/react-native-reanimated/issues/8001)）在 ReactProject77 的 oh_modules 副本落地完整修复（代理层 `markNodeAsRemovable`/`unmarkNodeAsRemovable` 加 `createLock` + `handleNodeRemovals` 拷贝-交换），**保留同一份 `[RACE-REPRO]` 插桩构建**——sleep 在锁内继续加宽主线程持锁窗口，即与复现时同等强度的压力条件——以完全相同的压测流程回归。
+
+### 结果：14 轮压测 0 崩溃（基线同流程 16 轮 10 崩，均 4–15s 内崩）
+
+| 指标 | 修复前（基线） | 修复后 |
+|---|---|---|
+| CppCrash | 16 轮 10 崩 | **14/14 轮存活满 150s，0 崩** |
+| `[RACE-REPRO] OVERLAP`（JS 无锁写入落入主线程遍历窗口） | 65+ 次实测 | **0 次** |
+| 压测写入量 | marks ~10.9万/轮 | marks ~10.9万/轮（强度同级） |
+
+- faultlog 计数全程保持 18 无新增（崩溃即会产生新 faultlog 文件）。
+- `overlaps x0` 与崩溃归零互为印证：JS 写入全部经锁串行化后，再无任何写入能落入主线程遍历窗口。
+- `handleNodeRemovals` x2600/轮、`maxEntries` 最高 84——主线程持锁遍历强度与基线同级，排除「压测未跑起来假通过」。
+- 原计划对齐基线跑满 16 轮，14 轮全存活后按需停止。
+
+### 结论
+
+上游 `dba66ed` 三件套（代理加锁 + `handleNodeRemovals` 拷贝-交换 + `RemovableShadowNodes` 别名）在同强度真机压测下将 **10/16 崩溃降为 0/14**，`removableShadowNodes_` 数据竞争被完整消除，crash1/crash2 双侧风险同时关闭，**修复成功**。
+
+> 注意：验证所用 `[RACE-REPRO]` 插桩（`PropsRegistry.cpp` 计数/sleep、`core.ts` 计数日志、`crash-test/RemovableRaceRepro.tsx` 压测页、`index.js` 指向）均为诊断产物，交付前必须移除。正式修复不含任何插桩，位于 `rntpc_react-native-reanimated` 仓库 `77-1207-didicrash` 分支：代理加锁部分为已有提交 `e0dd9ea1`（[3.18.4-beta.1]），拷贝-交换补全为 `99b98777`，合计等价于上游 `dba66ed`。
+
 ## 是否需要进一步分析
 
 - [ ] 反汇编分析（pc 附近指令）——需 fault addr/寄存器，本次日志未提供
