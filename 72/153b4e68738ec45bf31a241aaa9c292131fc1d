@@ -1,0 +1,81 @@
+ReactProject77/tests/didi/1207/crash1/cppcrash-analysis-report.md
+  s_798f252f8a4bf8::t_fbbae562c0c0d8 1-149
+ReactProject77/tests/didi/1207/crash2/cppcrash-repro-race-run10.log
+  s_cbd4440c93477c::t_ad2d8af79afe58 1-7610
+ReactProject77/tests/didi/1207/crash2/cppcrash-repro-race-run2.log
+  s_cbd4440c93477c::t_9a3bd0ce5c1645 1-7619
+ReactProject77/tests/didi/1207/crash2/cppcrash-analysis-report.md
+  s_cbd4440c93477c::t_7ca1730c7abfda 1-181,215-220
+  s_cbd4440c93477c::t_77cef1865b74a5 221
+  s_cbd4440c93477c::t_26c2b7283adf13 196,208-209
+  s_cbd4440c93477c::t_07acdafc126528 188
+  s_cbd4440c93477c::t_9b426d815f206b 182-187,189-190,192-195,197-207,210-214
+  s_cbd4440c93477c::t_e4858cc7646c79 191
+ReactProject77/tests/didi/1207/crash2/cppcrash-repro-race.log
+  s_cbd4440c93477c::t_c08ddd21dfb81d 1-7779
+ReactProject77/tests/didi/1207/crash2/cppcrash-repro-race-run8.log
+  s_cbd4440c93477c::t_82099d85417cf5 1-7676
+ReactProject77/tests/didi/1207/crash2/cppcrash-repro-race-run6.log
+  s_cbd4440c93477c::t_82099d85417cf5 1-7639
+ReactProject77/tests/didi/1207/crash2/cppcrash-repro-race-run11.log
+  s_cbd4440c93477c::t_ad2d8af79afe58 1-7638
+ReactProject77/tests/didi/1207/crash2/cppcrash-repro-race-run3.log
+  s_cbd4440c93477c::t_82099d85417cf5 1-7658
+ReactProject77/tests/didi/1207/crash2/cppcrash-repro-race-run12.log
+  s_cbd4440c93477c::t_ad2d8af79afe58 1-7657
+ReactProject77/tests/didi/1207/crash2/cppcrash-repro-race-run9.log
+  s_cbd4440c93477c::t_ad2d8af79afe58 1-7674
+ReactProject77/tests/didi/1207/crash2/cppcrash-repro-race-run13.log
+  s_cbd4440c93477c::t_ad2d8af79afe58 1-7637
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.12",
+  "base_commit_sha": "72153b4e68738ec45bf31a241aaa9c292131fc1d",
+  "prompts": {},
+  "humans": {
+    "h_fed3d0bf8fff42": {
+      "author": "chenhaoyue <chenhaoyue1@h-partners.com>"
+    }
+  },
+  "sessions": {
+    "s_749a08b8f995aa": {
+      "agent_id": {
+        "tool": "codegenie-deveco",
+        "id": "1796280383767",
+        "model": "glm-5.3"
+      },
+      "human_author": "chenhaoyue <chenhaoyue1@h-partners.com>",
+      "custom_attributes": {
+        "stats_models": {"glm-5.3":{"additions":34,"deletions":8}},
+        "stats_total_additions": 34,
+        "stats_total_deletions": 8
+      }
+    },
+    "s_798f252f8a4bf8": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_db1a389b4ffeUJlemWd4Wf6PnD",
+        "model": "glm-5.3"
+      },
+      "human_author": "chenhaoyue <chenhaoyue1@h-partners.com>",
+      "custom_attributes": {
+        "stats_models": {"glm-5.3":{"additions":211}},
+        "stats_total_additions": 211
+      }
+    },
+    "s_cbd4440c93477c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_db1a16681ffegEYE8h8O3t3IwQ",
+        "model": "glm-5.3"
+      },
+      "human_author": "chenhaoyue <chenhaoyue1@h-partners.com>",
+      "custom_attributes": {
+        "stats_models": {"glm-5.3":{"additions":77234,"deletions":215}},
+        "stats_total_additions": 77234,
+        "stats_total_deletions": 215
+      }
+    }
+  }
+}
