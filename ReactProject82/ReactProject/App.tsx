@@ -11,7 +11,8 @@ import { StyleSheet } from 'react-native';
 // import FlashListCrashRepro from './src/flash-list/CrashReproDemo'
 // import ViewportOffsetDemo from './src/ViewportOffsetDemo'
 // import PanGestureCallbacksDemo from './src/vmall/PanGestureCallbacksDemo'
-import MaskedViewDemo from './src/react-native-masked-view/Demo'
+// import MaskedViewDemo from './src/react-native-masked-view/Demo'
+import PanOverScrollViewDemo from './src/react-native-gesture-handler/vmall/PanOverScrollViewDemo'
 
 // 测试用例
 const App = () => {
@@ -19,7 +20,8 @@ const App = () => {
     // <FlashListCrashRepro />
     // <ViewportOffsetDemo />
     // <PanGestureCallbacksDemo />
-    <MaskedViewDemo />
+    // <MaskedViewDemo />
+    <PanOverScrollViewDemo />
   )
 }
 
