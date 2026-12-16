@@ -44,8 +44,18 @@ import { name as appName } from './app.json';
 // import App from './src/vmall/PanGestureCallbacksDemo.tsx';
 // import App from './src/react-native-gesture-handler/blocksExternalGestureDemo.tsx';
 // import App from './src/react-native-masked-view/App.tsx';
-import App from './src/react-native-masked-view/Demo';
+// import App from './src/react-native-masked-view/Demo';
+// WebView 页面跳转白屏复现（导航拦截不支持异步）
+// import App from './src/react-native-webview/WhiteScreenDemo';
+// WebView 跳转主线程阻塞验证（Harmony vs Android）
+// import App from './src/react-native-webview/MainThreadFreezeDemo';
+// WebView 混合内容视频黑屏复现（HTTPS 页面内 HTTP 视频被 ArkWeb MixedMode 拦截，无法播放）
+// import App from './src/react-native-webview/MixedContentVideoDemo';
+// import App from './TapMaxDistPage.tsx';
+// import App2 from "./src/react-native-gesture-handler/vmall/App.tsx";
+// import App2 from "./src/react-native-gesture-handler/vmall/PanOverScrollViewDemo.tsx";
+import App1 from "./src/react-native-gesture-handler/vmall/App1.tsx";
 
-AppRegistry.registerComponent(appName, () => App);
+AppRegistry.registerComponent(appName, () => App1);
 // AppRegistry.registerComponent("CarDetail", () => App);
 
