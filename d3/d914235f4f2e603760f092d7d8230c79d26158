@@ -1,0 +1,47 @@
+ReactProject82/ReactProject/src/react-native-reanimated/kewosi/1215/02-修复补丁/fix-cppcrash-20261213173926-ReanimatedModule-worklets-null-check.patch
+  s_864e2da82b06aa::t_3a6d5774bda0e8 2,30,41-49,53,57,62,66
+ReactProject82/ReactProject/src/react-native-reanimated/kewosi/1215/04-复现-0x28-启动竞态/cppcrash-repro-layer2-normal-registration-27981-20261216154129.json
+  s_864e2da82b06aa::t_3a6d5774bda0e8 1
+ReactProject82/ReactProject/src/react-native-reanimated/kewosi/1215/03-复现-0x160-不改源码/cppcrash-com.example.fabric-33562-20261217144100-0x160-repro.json
+  s_864e2da82b06aa::t_3a6d5774bda0e8 1
+ReactProject82/ReactProject/src/react-native-reanimated/kewosi/1215/03-复现-0x160-不改源码/repro-PreloadCrash.ets
+  s_864e2da82b06aa::t_3a6d5774bda0e8 1-83
+ReactProject82/ReactProject/src/react-native-reanimated/kewosi/1215/复现说明.md
+  s_864e2da82b06aa::t_3953fa4a73b148 3-20,44,70,104,116,128,138-139,245-247
+  s_864e2da82b06aa::t_4ae22906d613ca 114-115,117-127
+  s_864e2da82b06aa::t_99e744d322ce4c 86-103,105-113
+  s_864e2da82b06aa::t_82603b667b28cf 156-244,248-264
+  s_864e2da82b06aa::t_dd3de0a6fadb24 129-137,140-149
+ReactProject82/ReactProject/src/react-native-reanimated/kewosi/1215/04-复现-0x28-启动竞态/cppcrash-repro-layer2-normal-registration-23231-20261216153350.json
+  s_864e2da82b06aa::t_3a6d5774bda0e8 1
+ReactProject82/ReactProject/src/react-native-reanimated/kewosi/1215/05-补丁降级验证/DummyVerify1216.tsx
+  s_864e2da82b06aa::t_3a6d5774bda0e8 1-58
+ReactProject82/ReactProject/src/react-native-reanimated/kewosi/1215/03-复现-0x160-不改源码/repro-index.js-0x160.js
+  s_864e2da82b06aa::t_3a6d5774bda0e8 1-92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.15",
+  "base_commit_sha": "d3d914235f4f2e603760f092d7d8230c79d26158",
+  "prompts": {},
+  "humans": {
+    "h_fed3d0bf8fff42": {
+      "author": "chenhaoyue <chenhaoyue1@h-partners.com>"
+    }
+  },
+  "sessions": {
+    "s_864e2da82b06aa": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d864470baffeYp6lMr5e6tYs7S",
+        "model": "glm-5.3"
+      },
+      "human_author": "chenhaoyue <chenhaoyue1@h-partners.com>",
+      "custom_attributes": {
+        "stats_models": {"glm-5.3":{"additions":3880,"deletions":11}},
+        "stats_total_additions": 3880,
+        "stats_total_deletions": 11
+      }
+    }
+  }
+}
