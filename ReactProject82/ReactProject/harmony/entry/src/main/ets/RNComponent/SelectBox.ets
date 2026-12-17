@@ -45,22 +45,22 @@ export struct SelectBox {
       }
     ))
     this.cleanUpCallbacks.push(new RNC.SelectBox.CommandReceiver(this.ctx.componentCommandReceiver,
-      this.tag).subscribe("emitNativeEvent", (argv) => {
-      console.log(`收到 RN 传来的消息 ================ ${JSON.stringify(argv)}`);
-      this.mutil = argv[0] || false;
+      this.tag).subscribe("emitNativeEvent", () => {
+      // console.log(`收到 RN 传来的消息 ================ ${JSON.stringify(argv)}`);
+      // this.mutil = argv[0] || false;
     }))
   }
 
   private onDescriptorWrapperChange(descriptorWrapper: RNC.SelectBox.DescriptorWrapper) {
     this.descriptorWrapper = descriptorWrapper;
     this.data = [];
-    const data = this.descriptorWrapper.props.data;
-    const value = this.descriptorWrapper.props.value;
-    for (const item of data) {
-      this.data.push(
-        new SelectItems(item.id, item.text, value.includes(item.id))
-      )
-    }
+    // const data = this.descriptorWrapper.props.data;
+    // const value = this.descriptorWrapper.props.value;
+    // for (const item of data) {
+    //   this.data.push(
+    //     new SelectItems(item.id, item.text, value.includes(item.id))
+    //   )
+    // }
   }
 
   aboutToDisappear() {

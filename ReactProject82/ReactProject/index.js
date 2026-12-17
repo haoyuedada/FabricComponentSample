@@ -1,14 +1,15 @@
 /**
- * Copyright (c) 2024 Huawei Technologies Co., Ltd.
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
  *
- * This source code is licensed under the MIT license found in the
- * LICENSE-MIT file in the root directory of this source tree.
+ * This source code is governed by a MIT license that can be
+ * found in the LICENSE file.
  *
  * @format
  */
 
 import { AppRegistry } from 'react-native';
 import { name as appName } from './app.json';
+import App from './App';
 // import App from './App';
 // import App from './src/AnimatedDemo.tsx';
 // import App from './src/react-native-reanimated/ReanimateListDemo.tsx';
@@ -52,10 +53,7 @@ import { name as appName } from './app.json';
 // WebView 混合内容视频黑屏复现（HTTPS 页面内 HTTP 视频被 ArkWeb MixedMode 拦截，无法播放）
 // import App from './src/react-native-webview/MixedContentVideoDemo';
 // import App from './TapMaxDistPage.tsx';
-// import App2 from "./src/react-native-gesture-handler/vmall/App.tsx";
+// import App2 from "./src/react-native-gesture-handler/vmall/App1.tsx";
 // import App2 from "./src/react-native-gesture-handler/vmall/PanOverScrollViewDemo.tsx";
-import App1 from "./src/react-native-gesture-handler/vmall/App1.tsx";
 
-AppRegistry.registerComponent(appName, () => App1);
-// AppRegistry.registerComponent("CarDetail", () => App);
-
+AppRegistry.registerComponent(appName, () => App);

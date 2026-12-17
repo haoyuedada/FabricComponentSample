@@ -12,7 +12,9 @@ import { StyleSheet } from 'react-native';
 // import ViewportOffsetDemo from './src/ViewportOffsetDemo'
 // import PanGestureCallbacksDemo from './src/vmall/PanGestureCallbacksDemo'
 // import MaskedViewDemo from './src/react-native-masked-view/Demo'
-import PanOverScrollViewDemo from './src/react-native-gesture-handler/vmall/PanOverScrollViewDemo'
+// import PanOverScrollViewDemo from './src/react-native-gesture-handler/vmall/PanOverScrollViewDemo'
+// 复现 cppcrash-20261213173926（librnoh_worklets.so getWorkletsModuleProxy 空指针）
+import CrashRepro1215 from './src/react-native-reanimated/kewosi/1215/CrashRepro1215'
 
 // 测试用例
 const App = () => {
@@ -21,7 +23,8 @@ const App = () => {
     // <ViewportOffsetDemo />
     // <PanGestureCallbacksDemo />
     // <MaskedViewDemo />
-    <PanOverScrollViewDemo />
+    // <PanOverScrollViewDemo />
+    <CrashRepro1215 />
   )
 }
 
