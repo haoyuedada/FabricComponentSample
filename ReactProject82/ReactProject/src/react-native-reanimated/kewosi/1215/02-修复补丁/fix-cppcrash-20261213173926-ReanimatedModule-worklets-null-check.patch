@@ -1,5 +1,5 @@
 diff --git a/package/react-native-reanimated/harmony/reanimated/src/main/cpp/ReanimatedModule.cpp b/package/react-native-reanimated/harmony/reanimated/src/main/cpp/ReanimatedModule.cpp
-index 549148ae..79b788a8 100644
+index 549148ae..23c4aae9 100644
 --- a/package/react-native-reanimated/harmony/reanimated/src/main/cpp/ReanimatedModule.cpp
 +++ b/package/react-native-reanimated/harmony/reanimated/src/main/cpp/ReanimatedModule.cpp
 @@ -27,8 +27,9 @@ static double getMillisSinceEpoch() {
@@ -27,7 +27,7 @@ index 549148ae..79b788a8 100644
      }
      
      auto runMainThreadFuc = [weakExecutor = std::weak_ptr(m_ctx.taskExecutor)](TaskExecutor::Task &&task) {
-@@ -188,8 +189,16 @@ void ReanimatedModule::installTurboModule(facebook::jsi::Runtime &rt) {
+@@ -188,8 +189,25 @@ void ReanimatedModule::installTurboModule(facebook::jsi::Runtime &rt) {
          }
          return instance->getTurboModule<WorkletsModule>("WorkletsModule");
      };
@@ -39,22 +39,31 @@ index 549148ae..79b788a8 100644
 +                      "available (RN instance expired or WorkletsModule not provided)";
 +        return false;
 +    }
++    auto workletsModuleProxy = workletsModuleInstance->getWorkletsModuleProxy();
++    if (workletsModuleProxy == nullptr) {
++        // 同类缺陷第二层（真机复现 fault_addr 0x28）：WorkletsModule 存在但其 JS 侧 installTurboModule
++        // 尚未执行/未完成，proxy 为 null，传入 ReanimatedModuleProxy 构造函数即在
++        // getJSScheduler() 处空指针解引用。
++        LOG(ERROR) << "react_worklets reanimated installTurboModule failed, because of WorkletsModuleProxy is not "
++                      "initialized (worklets installTurboModule has not run)";
++        return false;
++    }
      auto reanimatedModuleProxy = std::make_shared<ReanimatedModuleProxy>(
 -        workletsModule()->getWorkletsModuleProxy(), rt, jsInvoker_, platformDepMethodsHolder, isReducedMotion);
-+        workletsModuleInstance->getWorkletsModuleProxy(), rt, jsInvoker_, platformDepMethodsHolder, isReducedMotion);
++        workletsModuleProxy, rt, jsInvoker_, platformDepMethodsHolder, isReducedMotion);
      reanimatedModuleProxy->init(platformDepMethodsHolder);
      weakNativeReanimatedModule_ = reanimatedModuleProxy;
  
-@@ -202,7 +211,7 @@ void ReanimatedModule::installTurboModule(facebook::jsi::Runtime &rt) {
+@@ -202,7 +220,7 @@ void ReanimatedModule::installTurboModule(facebook::jsi::Runtime &rt) {
      nodesManager->registerPerformOperations(reanimatedPerformOperations);
  
      WorkletRuntimeCollector::install(rt);
 -    auto &uiRuntime = workletsModule()->getWorkletsModuleProxy()->getUIWorkletRuntime()->getJSIRuntime();
-+    auto &uiRuntime = workletsModuleInstance->getWorkletsModuleProxy()->getUIWorkletRuntime()->getJSIRuntime();
++    auto &uiRuntime = workletsModuleProxy->getUIWorkletRuntime()->getJSIRuntime();
  
      RNRuntimeDecorator::decorate(rt, uiRuntime, reanimatedModuleProxy);
      injectDependencies(rt);
-@@ -232,6 +241,7 @@ void ReanimatedModule::installTurboModule(facebook::jsi::Runtime &rt) {
+@@ -232,6 +250,7 @@ void ReanimatedModule::installTurboModule(facebook::jsi::Runtime &rt) {
              return nativeReanimatedModule->handleRawEvent(rawEvent, frameTime);
          });
      m_ctx.scheduler->addEventListener(eventListener);
