@@ -1,0 +1,77 @@
+diff --git a/package/react-native-reanimated/harmony/reanimated/src/main/cpp/ReanimatedModule.cpp b/package/react-native-reanimated/harmony/reanimated/src/main/cpp/ReanimatedModule.cpp
+index 549148ae..79b788a8 100644
+--- a/package/react-native-reanimated/harmony/reanimated/src/main/cpp/ReanimatedModule.cpp
++++ b/package/react-native-reanimated/harmony/reanimated/src/main/cpp/ReanimatedModule.cpp
+@@ -27,8 +27,9 @@ static double getMillisSinceEpoch() {
+ jsi::Value installTurboModule(facebook::jsi::Runtime &rt, react::TurboModule &turboModule,
+                               const facebook::jsi::Value *args, size_t count) {
+     auto self = static_cast<ReanimatedModule *>(&turboModule);
+-    self->installTurboModule(rt);
+-    return facebook::jsi::Value(true);
++    // 必须回传真实结果：JS 侧（NativeReanimated.js）收到 false 会安装 DummyReanimatedModuleProxy
++    // （上游为"RN reload 失败"设计的优雅降级路径），硬编码 true 会让 JS 走抛错分支。
++    return facebook::jsi::Value(self->installTurboModule(rt));
+ }
+ 
+ ReanimatedModule::ReanimatedModule(const ArkTSTurboModule::Context ctx, const std::string name)
+@@ -49,10 +50,10 @@ ReanimatedModule::~ReanimatedModule() {
+     }
+ }
+ 
+-void ReanimatedModule::installTurboModule(facebook::jsi::Runtime &rt) {
++bool ReanimatedModule::installTurboModule(facebook::jsi::Runtime &rt) {
+     if (!m_ctx.taskExecutor->isOnTaskThread(rnoh::TaskThread::JS)) {
+         DLOG(ERROR) << "react_worklets reanimated installTurboModule failed,because of current thread is not js;";
+-        return;
++        return false;
+     }
+     
+     auto runMainThreadFuc = [weakExecutor = std::weak_ptr(m_ctx.taskExecutor)](TaskExecutor::Task &&task) {
+@@ -188,8 +189,16 @@ void ReanimatedModule::installTurboModule(facebook::jsi::Runtime &rt) {
+         }
+         return instance->getTurboModule<WorkletsModule>("WorkletsModule");
+     };
++    auto workletsModuleInstance = workletsModule();
++    if (workletsModuleInstance == nullptr) {
++        // cppcrash-20261213173926: workletsModule() 静默返回 null（instance.lock() 失效或 WorkletsModule 未提供），
++        // 继续访问会以 this=nullptr 读成员 workletsModuleProxy_（fault_addr 0x160）触发 SIGSEGV。
++        LOG(ERROR) << "react_worklets reanimated installTurboModule failed, because of WorkletsModule is not "
++                      "available (RN instance expired or WorkletsModule not provided)";
++        return false;
++    }
+     auto reanimatedModuleProxy = std::make_shared<ReanimatedModuleProxy>(
+-        workletsModule()->getWorkletsModuleProxy(), rt, jsInvoker_, platformDepMethodsHolder, isReducedMotion);
++        workletsModuleInstance->getWorkletsModuleProxy(), rt, jsInvoker_, platformDepMethodsHolder, isReducedMotion);
+     reanimatedModuleProxy->init(platformDepMethodsHolder);
+     weakNativeReanimatedModule_ = reanimatedModuleProxy;
+ 
+@@ -202,7 +211,7 @@ void ReanimatedModule::installTurboModule(facebook::jsi::Runtime &rt) {
+     nodesManager->registerPerformOperations(reanimatedPerformOperations);
+ 
+     WorkletRuntimeCollector::install(rt);
+-    auto &uiRuntime = workletsModule()->getWorkletsModuleProxy()->getUIWorkletRuntime()->getJSIRuntime();
++    auto &uiRuntime = workletsModuleInstance->getWorkletsModuleProxy()->getUIWorkletRuntime()->getJSIRuntime();
+ 
+     RNRuntimeDecorator::decorate(rt, uiRuntime, reanimatedModuleProxy);
+     injectDependencies(rt);
+@@ -232,6 +241,7 @@ void ReanimatedModule::installTurboModule(facebook::jsi::Runtime &rt) {
+             return nativeReanimatedModule->handleRawEvent(rawEvent, frameTime);
+         });
+     m_ctx.scheduler->addEventListener(eventListener);
++    return true;
+ }
+ void ReanimatedModule::injectDependencies(facebook::jsi::Runtime & /* rt */) {
+     const auto uiManager = m_ctx.scheduler->getUIManager();
+diff --git a/package/react-native-reanimated/harmony/reanimated/src/main/cpp/ReanimatedModule.h b/package/react-native-reanimated/harmony/reanimated/src/main/cpp/ReanimatedModule.h
+index cbf7eae0..921f5903 100644
+--- a/package/react-native-reanimated/harmony/reanimated/src/main/cpp/ReanimatedModule.h
++++ b/package/react-native-reanimated/harmony/reanimated/src/main/cpp/ReanimatedModule.h
+@@ -13,7 +13,7 @@ class JSI_EXPORT ReanimatedModule : public std::enable_shared_from_this<Reanimat
+ public:
+     ReanimatedModule(const ArkTSTurboModule::Context ctx, const std::string name);
+     ~ReanimatedModule() override;
+-    void installTurboModule(facebook::jsi::Runtime &rt);
++    bool installTurboModule(facebook::jsi::Runtime &rt);
+     void callKeyBord(double height, int status);
+ private:
+     std::weak_ptr<reanimated::ReanimatedModuleProxy> weakNativeReanimatedModule_;
