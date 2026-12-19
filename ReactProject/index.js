@@ -7,7 +7,7 @@
  * @format
  */
 // initialProps = {};
-import { AppRegistry } from 'react-native';
+import { AppRegistry, LogBox } from 'react-native';
 // import { name as appName } from './app.json';
 // import App from './src/testTurboModule/test.tsx';
 // import Utils from './tests/Utils';
@@ -100,7 +100,8 @@ import { AppRegistry } from 'react-native';
 // import App from './tests/orientation.tsx';
 // import App from './tests/mijia/oriatation/App.tsx';
 // import App from './tests/UIManager/UIManager1.tsx';
-import App from './src/FabricComponent/SelectBox.tsx';
+// import App from './src/zhihu/1126crash-handleRawEvent/demo/ZhihuCrashRepro';
+// import App from './src/FabricComponent/SelectBox.tsx';
 // import App from './src/ImageBackground.tsx';
 // import App from "./src/CMChartWave.js";
 // import App from "./tests/Image2mp4";
@@ -193,6 +194,8 @@ import App from './src/FabricComponent/SelectBox.tsx';
 // import App from "./tests/react-native-gesture-handler/App2.tsx"
 // vmall webview 内存大的问题
 // import App from "./src/vmall/webviewDemo/webviewDemo/index.tsx"
+LogBox.ignoreAllLogs();
+import App from "./src/vmall/App1.tsx";
 
 // 在导航或 App 中注册该组件
 AppRegistry.registerComponent("app_name", () => App);

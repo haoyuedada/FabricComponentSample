@@ -1,0 +1,97 @@
+diff --git a/src/main/cpp/Common/cpp/NativeModules/NativeReanimatedModule.cpp b/src/main/cpp/Common/cpp/NativeModules/NativeReanimatedModule.cpp
+index 9799baa..c700aae 100644
+--- a/src/main/cpp/Common/cpp/NativeModules/NativeReanimatedModule.cpp
++++ b/src/main/cpp/Common/cpp/NativeModules/NativeReanimatedModule.cpp
+@@ -107,6 +107,7 @@ void NativeReanimatedModule::installValueUnpacker(jsi::Runtime &rt, const jsi::V
+ {
+     valueUnpackerCode_ = valueUnpackerCode.asString(rt).utf8(rt);
+     uiWorkletRuntime_->installValueUnpacker(valueUnpackerCode_);
++    installCompleted_.store(true, std::memory_order_release);
+ }
+ 
+ NativeReanimatedModule::~NativeReanimatedModule()
+@@ -416,6 +417,17 @@ bool NativeReanimatedModule::handleRawEvent(const RawEvent &rawEvent, double cur
+         // Runtime has been destroyed, skip processing
+         return false;
+     }
++    // valueUnpacker is still being evaluated on uiWorkletRuntime_ by the JS
++    // thread; entering the same runtime here from MAIN corrupts Hermes
++    // GCScope state and crashes (zhihu 11-26 SIGSEGV). Drop the event.
++    if (!installCompleted_.load(std::memory_order_acquire)) {
++        return false;
++    }
++    // no worklet subscribed to this event; don't enter the runtime just to
++    // build a payload nobody consumes (upstream skips it for the same reason)
++    if (!eventHandlerRegistry_->isEventHandled(eventType, tag)) {
++        return false;
++    }
+     jsi::Runtime &rt = uiWorkletRuntime_->getJSIRuntime();
+ #if REACT_NATIVE_MINOR_VERSION >= 73
+     const auto &eventPayload = rawEvent.eventPayload;
+diff --git a/src/main/cpp/Common/cpp/NativeModules/NativeReanimatedModule.h b/src/main/cpp/Common/cpp/NativeModules/NativeReanimatedModule.h
+index 15f52b4..a036a09 100644
+--- a/src/main/cpp/Common/cpp/NativeModules/NativeReanimatedModule.h
++++ b/src/main/cpp/Common/cpp/NativeModules/NativeReanimatedModule.h
+@@ -4,6 +4,7 @@
+ #include <react/renderer/uimanager/UIManager.h>
+ #endif
+ 
++#include <atomic>
+ #include <memory>
+ #include <string>
+ #include <unordered_set>
+@@ -185,6 +186,10 @@ class NativeReanimatedModule : public NativeReanimatedModuleSpec {
+     const std::shared_ptr<UIScheduler> uiScheduler_;
+     std::shared_ptr<WorkletRuntime> uiWorkletRuntime_;
+     std::string valueUnpackerCode_;
++    // set once valueUnpacker finished installing on uiWorkletRuntime_; read
++    // from MAIN in handleRawEvent so events never enter that runtime while
++    // the JS thread is still evaluating the install code on it
++    std::atomic<bool> installCompleted_{false};
+ 
+     std::unique_ptr<EventHandlerRegistry> eventHandlerRegistry_;
+     const RequestRenderFunction requestRender_;
+diff --git a/src/main/cpp/Common/cpp/Registries/EventHandlerRegistry.cpp b/src/main/cpp/Common/cpp/Registries/EventHandlerRegistry.cpp
+index e669c1c..d8e761f 100644
+--- a/src/main/cpp/Common/cpp/Registries/EventHandlerRegistry.cpp
++++ b/src/main/cpp/Common/cpp/Registries/EventHandlerRegistry.cpp
+@@ -71,6 +71,11 @@ void EventHandlerRegistry::processEvent(const std::shared_ptr<WorkletRuntime> &u
+         }
+     }
+ 
++    if (handlersForEvent.empty()) {
++        // avoid entering the runtime for events no handler subscribes to
++        return;
++    }
++
+     if (uiWorkletRuntime == nullptr) {
+         // Runtime has been destroyed, skip processing
+         return;
+@@ -90,4 +95,14 @@ bool EventHandlerRegistry::isAnyHandlerWaitingForEvent(const std::string &eventN
+     auto it = eventMappingsWithTag.find(eventHash);
+     return it != eventMappingsWithTag.end() && !it->second.empty();
+ }
++
++bool EventHandlerRegistry::isEventHandled(const std::string &eventName, const int emitterReactTag)
++{
++    const std::lock_guard<std::mutex> lock(instanceMutex);
++    if (eventMappingsWithoutTag.find(eventName) != eventMappingsWithoutTag.end()) {
++        return true;
++    }
++    const auto eventHash = std::make_pair(emitterReactTag, eventName);
++    return eventMappingsWithTag.find(eventHash) != eventMappingsWithTag.end();
++}
+ } // namespace reanimated
+diff --git a/src/main/cpp/Common/cpp/Registries/EventHandlerRegistry.h b/src/main/cpp/Common/cpp/Registries/EventHandlerRegistry.h
+index 3f3f9f6..91154a7 100644
+--- a/src/main/cpp/Common/cpp/Registries/EventHandlerRegistry.h
++++ b/src/main/cpp/Common/cpp/Registries/EventHandlerRegistry.h
+@@ -45,6 +45,8 @@ class EventHandlerRegistry {
+     bool isAnyHandlerWaitingForEvent(
+         const std::string &eventName,
+         const int emitterReactTag);
++
++    bool isEventHandled(const std::string &eventName, const int emitterReactTag);
+ };
+ 
+ } // namespace reanimated

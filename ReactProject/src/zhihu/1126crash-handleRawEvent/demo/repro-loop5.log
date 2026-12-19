@@ -1,0 +1,21 @@
+09:28:28 round=1 restart
+09:29:02 round=1 pid=[1861]
+09:29:02 round=2 restart
+09:29:37 round=2 pid=[2588]
+09:29:37 round=3 restart
+09:30:12 round=3 pid=[3125]
+09:30:12 round=4 restart
+09:30:47 round=4 pid=[3623]
+09:30:47 round=5 restart
+09:31:22 round=5 pid=[4116]
+09:31:22 round=6 restart
+09:31:57 round=6 pid=[4627]
+09:31:57 round=7 restart
+09:32:32 round=7 pid=[5443]
+09:32:32 round=8 restart
+09:33:07 round=8 pid=[6108]
+09:33:07 round=9 restart
+09:33:42 round=9 pid=[6864]
+09:33:42 round=10 restart
+09:34:16 round=10 pid=[7030]
+loop done CRASH_COUNT=0/10 09:34:16
