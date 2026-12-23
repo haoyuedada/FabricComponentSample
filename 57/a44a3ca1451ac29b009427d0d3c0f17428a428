@@ -1,0 +1,37 @@
+ReactProject77/index.js
+  s_cbd4440c93477c::t_902a8af3543491 90,92,113-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.15",
+  "base_commit_sha": "57a44a3ca1451ac29b009427d0d3c0f17428a428",
+  "prompts": {},
+  "humans": {
+    "h_fed3d0bf8fff42": {
+      "author": "chenhaoyue <chenhaoyue1@h-partners.com>"
+    }
+  },
+  "sessions": {
+    "s_9820a65dc61bb0": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d62658612ffdFPhqq95L16NKzM",
+        "model": "glm-5.3"
+      },
+      "human_author": "chenhaoyue <chenhaoyue1@h-partners.com>",
+      "custom_attributes": {
+        "stats_models": {"glm-5.3":{"additions":52,"deletions":3}},
+        "stats_total_additions": 52,
+        "stats_total_deletions": 3
+      }
+    },
+    "s_cbd4440c93477c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_db1a16681ffegEYE8h8O3t3IwQ",
+        "model": "unknown"
+      },
+      "human_author": "chenhaoyue <chenhaoyue1@h-partners.com>"
+    }
+  }
+}
