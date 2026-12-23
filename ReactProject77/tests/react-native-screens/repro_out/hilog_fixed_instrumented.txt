@@ -1,0 +1,23 @@
+12-23 12:57:24.152 27878 27878 I A03D00/com.example.fabric77/JSAPP: [RNLifecycle][UPReactViewRNApp] aboutToAppear: RNApp container mounted
+12-23 12:57:24.181 27878 27878 I A03D00/com.example.fabric77/JSAPP: [RNLifecycle][UPReactViewRNApp] RNInstance onSetUp: instance created
+12-23 12:57:24.932 27878 28166 I A0BEEF/com.example.fabric77/#RNOH_JS: __█__ [OrderSim] start, will mount first screen in 1200ms
+12-23 12:57:24.947 27878 27878 I A03D00/com.example.fabric77/JSAPP: [ScreensRepro] aboutToAppear start tag=2
+12-23 12:57:24.947 27878 27878 I A03D00/com.example.fabric77/JSAPP: [ScreensRepro] onDescriptorChange childrenTags=[] stack=[] navPaths=[]
+12-23 12:57:24.947 27878 27878 I A03D00/com.example.fabric77/JSAPP: [ScreensRepro] updateStack enter newChildren=[] stack=[] navPaths=[]
+12-23 12:57:24.947 27878 27878 I A03D00/com.example.fabric77/JSAPP: [ScreensRepro] updateStack return: newChildren empty
+12-23 12:57:24.947 27878 27878 I A03D00/com.example.fabric77/JSAPP: [ScreensRepro] initial descriptor childrenTags=[]
+12-23 12:57:24.957 27878 27878 I A03D00/com.example.fabric77/JSAPP: [ScreensRepro] descriptor-change notification childrenTags=[]
+12-23 12:57:24.957 27878 27878 I A03D00/com.example.fabric77/JSAPP: [ScreensRepro] onDescriptorChange childrenTags=[] stack=[] navPaths=[]
+12-23 12:57:24.957 27878 27878 I A03D00/com.example.fabric77/JSAPP: [ScreensRepro] updateStack enter newChildren=[] stack=[] navPaths=[]
+12-23 12:57:24.957 27878 27878 I A03D00/com.example.fabric77/JSAPP: [ScreensRepro] updateStack return: newChildren empty
+12-23 12:57:26.160 27878 28166 I A0BEEF/com.example.fabric77/#RNOH_JS: __█__ [OrderSim] order cache loaded, inserting first screen (order)
+12-23 12:57:27.981 27878 27878 I A03D00/com.example.fabric77/JSAPP: [ScreensRepro] aboutToAppear resume initialChildren=[46] stack=[] navPaths=[]
+12-23 12:57:27.981 27878 27878 I A03D00/com.example.fabric77/JSAPP: [ScreensRepro] onDescriptorChange childrenTags=[46] stack=[] navPaths=[]
+12-23 12:57:27.982 27878 27878 I A03D00/com.example.fabric77/JSAPP: [ScreensRepro] updateStack enter newChildren=[46] stack=[] navPaths=[]
+12-23 12:57:27.982 27878 27878 I A03D00/com.example.fabric77/JSAPP: [ScreensRepro] updateStack branch stack-empty -> initPush x1
+12-23 12:57:27.983 27878 27878 I A03D00/com.example.fabric77/JSAPP: [ScreensRepro] updateStack initPush done navPaths=["46"]
+12-23 12:57:27.985 27878 27878 I A03D00/com.example.fabric77/JSAPP: [ScreensRepro] aboutToAppear done stack=[46] navPaths=["46"]
+12-23 12:57:30.723 27878 27878 I A03D00/com.example.fabric77/JSAPP: [a92ab154baa663c 9e6187 1df684c][ScreensRepro] descriptor-change notification childrenTags=[46]
+12-23 12:57:30.723 27878 27878 I A03D00/com.example.fabric77/JSAPP: [a92ab154baa663c 9e6187 1df684c][ScreensRepro] onDescriptorChange childrenTags=[46] stack=[46] navPaths=["46"]
+12-23 12:57:30.723 27878 27878 I A03D00/com.example.fabric77/JSAPP: [a92ab154baa663c 9e6187 1df684c][ScreensRepro] updateStack enter newChildren=[46] stack=[46] navPaths=["46"]
+12-23 12:57:30.723 27878 27878 I A03D00/com.example.fabric77/JSAPP: [a92ab154baa663c 9e6187 1df684c][ScreensRepro] updateStack return: EQUAL snapshot -> SKIP PUSH

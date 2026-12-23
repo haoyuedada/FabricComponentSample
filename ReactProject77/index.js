@@ -115,8 +115,8 @@ import { AppRegistry } from 'react-native';
 // import App from './crash-test/Didi0909GcTeardownRepro.tsx'
 // import App from './tests/react-native-fast-image/didi/FastImageDemo.tsx'
 // import App from './tests/zhihu/ZhihuCrashRepro.tsx'
-// PropsRegistry::removableShadowNodes_ 数据竞争复现（didi crash1/crash2）
-import App from './crash-test/RemovableRaceRepro'
+// 滴滴 react-native-screens 前后台白屏复现
+import App from './tests/react-native-screens/BgMountWhiteScreenRepro'
 
 
 AppRegistry.registerComponent("app_name", () => App);
