@@ -1,0 +1,54 @@
+ReactProject77/tests/react-native-screens/screens-white-screen-conclusion.md
+  s_d44084255a27eb::t_7a25954e92dbe4 130-168
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.15",
+  "base_commit_sha": "fb814406f3c7543c2c9cab0988c64a5e974bc8d5",
+  "prompts": {},
+  "humans": {
+    "h_fed3d0bf8fff42": {
+      "author": "chenhaoyue <chenhaoyue1@h-partners.com>"
+    }
+  },
+  "sessions": {
+    "s_11459b8c54f537": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5de845b6ffd0LNY4u9u7Oen0E",
+        "model": "glm-5.3"
+      },
+      "human_author": "chenhaoyue <chenhaoyue1@h-partners.com>",
+      "custom_attributes": {
+        "stats_models": {"glm-5.3":{"additions":1,"deletions":1}},
+        "stats_total_additions": 1,
+        "stats_total_deletions": 1
+      }
+    },
+    "s_d44084255a27eb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5ee33fa9ffeOXvG2omXyBfkuk",
+        "model": "glm-5.3"
+      },
+      "human_author": "chenhaoyue <chenhaoyue1@h-partners.com>",
+      "custom_attributes": {
+        "stats_models": {"glm-5.3":{"additions":39}},
+        "stats_total_additions": 39
+      }
+    },
+    "s_e70b080c0fa986": {
+      "agent_id": {
+        "tool": "codegenie-deveco",
+        "id": "1797989481177",
+        "model": "glm-5.3"
+      },
+      "human_author": "chenhaoyue <chenhaoyue1@h-partners.com>",
+      "custom_attributes": {
+        "stats_models": {"glm-5.3":{"additions":3,"deletions":1}},
+        "stats_total_additions": 3,
+        "stats_total_deletions": 1
+      }
+    }
+  }
+}
