@@ -127,3 +127,42 @@ cp ../tests/react-native-screens/patches/RNSScreenStack.ets.fixed "$P/RNSScreenS
 
 - `oh_modules` 被 gitignore，修复当前只存在于安装副本与 `patches/` 归档；**需把上述 diff 同步到 react-native-screens HAR 源仓库**才能随版本发布
 - 插桩（日志 + 3s 窗口）仅为复现工具；`patches/RNSScreenStack.ets.fixed` 是不含插桩的干净修复版，变体对照见 `patches/`（`.orig` 原始 / `.instrumented-buggy` 复现用 / `.instrumented` 修复+插桩 / `.fixed` 修复）
+
+---
+
+# 滴滴 patch HAR 自然复现实验（2026-12-23）
+
+**任务**：ReactProject77 换用"0.77.50 + 滴滴 patch"生成的 RNOH HAR（`libs/react_native_openharmony_didi.har`，0.7748.1-24）后，**不改任何源码**，真机能否自然复现白屏。
+
+环境：screens 为干净原版 4.8.1-rc.7（node_modules 源，此前 SR481 插桩已被 ohpm 重装冲掉）；reanimated 已换回上游版；其余依赖与宿主源码零改动（git 仅有其他会话改的 oh-package.json5 HAR 指向）→ **唯一非上游变量 = 滴滴 RNOH HAR**。
+
+## 结果（实测）
+
+1. **自然复现成立，强度远超"切后台竞态"**：
+   - 打开后按 HOME 的时序 0.15/0.3/0.5/0.8/1.2/2.0/3.0/5.0s → **9/9 全白**；d015 时序 3/3 轮白屏（截图亮度均值 226.4、灰阶数 190，三轮一字不差）
+   - **不切后台、打开即白**：7/7 轮冷启动
+   - 全程唯一一次正常渲染（17:50 控制组），其后同参数 15+ 轮全白；间歇性原因未查明
+2. **形态与 4.8.1 竞态白屏不是同一个 bug**：
+
+| | 4.8.1 + 3s sleep 复现 | 滴滴 HAR 自然白屏 |
+|---|---|---|
+| NavDestination | 0（页面不在栈） | 1（在栈） |
+| dumpLayout 树 | 内容缺失 | 与正常样本**完全一致**（内容完整链、bounds 铺满） |
+| 交互 | - | **hit-test 有效**（点击不可见按钮成功触发 pushUrl） |
+| 本质 | 挂载丢失 | **纯绘制丢失**（树/交互完好，渲染上屏丢失） |
+| 恢复 | 永久白屏 | 等 10s 不恢复；再切一轮前后台恢复（观测 1 次，非确定） |
+
+## 机制定位（diff 审查，未实锤）
+
+对 `transform/1223/changes.patch` 复查渲染相关 hunks：
+
+- **头号嫌疑：`MountingManagerCAPI::getArkTSMutations` 的 Insert 分支删除 "parent 非 CAPI" 条件**（`!isCAPI(parent) || !isCAPI(child)` → `!isCAPI(child)`）。上游会把"CAPI child 插入 ArkTS parent"（正是 screens 的 ContentWrapper←View 结构）同步给 ets 侧 applyMutations/DescriptorRegistry，滴滴版把它过滤掉。这是唯一落在 ArkTS 管道 mutation 分发路径的行为改动。**未闭合点**：白屏现场树中内容仍在 ContentSlot 下（Content 注册走 CustomRNComponentFrameNodeFactory 创建路径，未必依赖 mutation 通知），需插桩或 DRN trace 实锤
+- 次要嫌疑：RNSurface.ets `aboutToAppear` 整体 try/catch **吞异常**（catch 仅发 DRN marker，且 marker 不出 hilog，无法证实/证伪）；`onMeasureSize` 的 `||`→`??`（measuredSize=0 不再回退父尺寸；但现场 RNSurface bounds 全屏，未见 0 尺寸）
+- 已排除：ArkUINode.cpp / NodeApi.cpp / DynamicArkUILoader（均输入法相关）、SchedulerDelegate reportMount 改投 MAIN（仅上报时序不进渲染管线）、ShadowTree / TelemetryController（instrumentation）
+- 白屏现场伴随日志：RNSScreenStack ArkTS 组件创建 ×2、`ArkUINode constructor with nodeHandle not recommended (subwindow)`、`Couldn't set a property on ArkTS node` ×2 —— 上游同场景是否出现无对照数据
+
+## 与滴滴"必现"的关系
+
+- 本机复现强度（近乎全白、无需切后台）支持滴滴侧"必现"体感成立
+- 但触发面不同：我们表现为"打开即白 + 偶发可恢复"，滴滴描述为"切后台回来白屏"；先前定位的 4.8.1 竞态（aboutToAppear 先记账后办事 + EQUAL 裸 return）在滴滴 HAR 下被此问题取代/掩盖
+- 实锤手段：向滴滴索取必现现场的 DRN trace（RenderCommit/RenderMount marker、ExceptionsManager 事件）；或在滴滴 HAR 源工程回滚 `getArkTSMutations` 那 1 行做 A/B（`.so` 预编译在 HAR 内，改安装副本 cpp 无效，需从源码重建 HAR）
