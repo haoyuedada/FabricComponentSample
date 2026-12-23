@@ -228,12 +228,13 @@
 - `overlaps x0` 与崩溃归零互为印证：JS 写入全部经锁串行化后，再无任何写入能落入主线程遍历窗口。
 - `handleNodeRemovals` x2600/轮、`maxEntries` 最高 84——主线程持锁遍历强度与基线同级，排除「压测未跑起来假通过」。
 - 原计划对齐基线跑满 16 轮，14 轮全存活后按需停止。
+- 补充：`RemovableShadowNodes` 别名对齐上游拼写（`std::shared_ptr<const ShadowNode>`，与 `ShadowNode::Shared` 为同一类型别名）后重建重测 2 轮，全部存活、overlaps x0——累计 **16 轮 0 崩溃**，两种拼写的产物行为无差异。
 
 ### 结论
 
 上游 `dba66ed` 三件套（代理加锁 + `handleNodeRemovals` 拷贝-交换 + `RemovableShadowNodes` 别名）在同强度真机压测下将 **10/16 崩溃降为 0/14**，`removableShadowNodes_` 数据竞争被完整消除，crash1/crash2 双侧风险同时关闭，**修复成功**。
 
-> 注意：验证所用 `[RACE-REPRO]` 插桩（`PropsRegistry.cpp` 计数/sleep、`core.ts` 计数日志、`crash-test/RemovableRaceRepro.tsx` 压测页、`index.js` 指向）均为诊断产物，交付前必须移除。正式修复不含任何插桩，位于 `rntpc_react-native-reanimated` 仓库 `77-1207-didicrash` 分支：代理加锁部分为已有提交 `e0dd9ea1`（[3.18.4-beta.1]），拷贝-交换补全为 `99b98777`，合计等价于上游 `dba66ed`。
+> 注意：验证所用 `[RACE-REPRO]` 插桩（`PropsRegistry.cpp` 计数/sleep、`core.ts` 计数日志、`crash-test/RemovableRaceRepro.tsx` 压测页、`index.js` 指向）均为诊断产物，交付前必须移除。正式修复不含任何插桩，位于 `rntpc_react-native-reanimated` 仓库 `77-1207-didicrash` 分支：代理加锁部分为已有提交 `e0dd9ea1`（[3.18.4-beta.1]），拷贝-交换补全为 `ea9c2eb3`（随版本 `3.18.4-rc.4` 发版），合计等价于上游 `dba66ed`。
 
 ## 是否需要进一步分析
 

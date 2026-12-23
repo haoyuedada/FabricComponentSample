@@ -40,6 +40,7 @@ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-smartrefreshlayo
 add_subdirectory("${OH_MODULES}/@react-native-ohos/toolbar-android/src/main/cpp" ./toolbar-android)
 add_subdirectory("${OH_MODULES}/@react-native-ohos/async-storage/src/main/cpp" ./async-storage)
 add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-svg/src/main/cpp" ./svg)
+add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-fast-image/src/main/cpp" ./fast-image)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -64,4 +65,5 @@ target_link_libraries(rnoh_app PUBLIC rnoh_smart_refresh_layout)
 target_link_libraries(rnoh_app PUBLIC rnoh_toolbar_android)
 target_link_libraries(rnoh_app PUBLIC rnoh_async_storage)
 target_link_libraries(rnoh_app PUBLIC rnoh_svg)
+target_link_libraries(rnoh_app PUBLIC rnoh_fast_image)
 # RNOH_END: manual_package_linking_2

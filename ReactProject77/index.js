@@ -87,9 +87,9 @@ import { AppRegistry } from 'react-native';
 // reanimated end
 // import App from "./tests/react-native-reanimated/ReanimateListDemo.tsx"
 // import App from "./tests/react-native-reanimated/FsTest.tsx"
-// import App from './crash-test/Didi0909GcTeardownRepro.tsx'
+// import App from './tests/didi0909/crash2/Crash2ReproApp'
 // 路由 push/pop 页面堆栈 demo
-import App from './tests/NavigationPushPopDemo/App'
+// import App from './tests/NavigationPushPopDemo/App'
 // import App from "./tests/react-native-reanimated/ReanimatedDemoPage.tsx"
 
 // import App from "./tests/react-native-reanimated/AI/obtainPropFromShadowNodeCrash.tsx"
@@ -110,6 +110,14 @@ import App from './tests/NavigationPushPopDemo/App'
 
 // 手势库上有社区的 demo
 // import App from "./AppUpstream.tsx"
+// import App from './tests/vmall/PanGestureCallbacksDemo.tsx'
+// Didi 0909 crash2 reproducer
+// import App from './crash-test/Didi0909GcTeardownRepro.tsx'
+// import App from './tests/react-native-fast-image/didi/FastImageDemo.tsx'
+// import App from './tests/zhihu/ZhihuCrashRepro.tsx'
+// PropsRegistry::removableShadowNodes_ 数据竞争复现（didi crash1/crash2）
+import App from './crash-test/RemovableRaceRepro'
+
 
 AppRegistry.registerComponent("app_name", () => App);
 // import { transform } from "./testTurboModule/buautify_executor.js"

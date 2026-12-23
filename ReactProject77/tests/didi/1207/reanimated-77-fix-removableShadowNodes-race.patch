@@ -6,7 +6,7 @@ iterates+erases it under lock (mount hook), corrupting the unordered_map iterato
 
 Upstream: software-mansion/react-native-reanimated commit dba66ed
           (PR #8005, fixes upstream issue #8001)
-Fork commits: e0dd9ea1 (mark/unmark proxy locks) + 99b98777 (handleNodeRemovals
+Fork commits: e0dd9ea1 (mark/unmark proxy locks) + ea9c2eb3 (handleNodeRemovals
           copy-swap + RemovableShadowNodes alias) on branch 77-1207-didicrash
 
 Apply from inside the react-native-reanimated package root (paths are src/main/cpp/...):
@@ -94,14 +94,15 @@ index d11f7fa9..d472d87e 100644
  
  void PropsRegistry::remove(const Tag tag) {
 diff --git a/src/main/cpp/Common/cpp/reanimated/Fabric/PropsRegistry.h b/src/main/cpp/Common/cpp/reanimated/Fabric/PropsRegistry.h
-index 72d33c5d..86aef2fa 100644
+index 72d33c5d..5283e71c 100644
 --- a/src/main/cpp/Common/cpp/reanimated/Fabric/PropsRegistry.h
 +++ b/src/main/cpp/Common/cpp/reanimated/Fabric/PropsRegistry.h
-@@ -59,8 +59,10 @@ class PropsRegistry {
+@@ -59,8 +59,11 @@ class PropsRegistry {
    void handleNodeRemovals(const RootShadowNode &rootShadowNode);
  
   private:
-+  using RemovableShadowNodes = std::unordered_map<Tag, ShadowNode::Shared>;
++  using RemovableShadowNodes =
++      std::unordered_map<Tag, std::shared_ptr<const ShadowNode>>;
 +
    std::unordered_map<Tag, std::pair<ShadowNode::Shared, folly::dynamic>> map_;
 -  std::unordered_map<Tag, ShadowNode::Shared> removableShadowNodes_;

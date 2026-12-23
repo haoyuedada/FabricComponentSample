@@ -17,6 +17,7 @@
 #include "ToolbarAndroidPackage.h"
 #include "AsyncStoragePackage.h"
 #include "SVGPackage.h"
+#include "FastImagePackage.h"
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
@@ -32,5 +33,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     std::make_shared<ToolbarAndroidPackage>(ctx),
     std::make_shared<AsyncStoragePackage>(ctx),
     std::make_shared<SVGPackage>(ctx),
+    std::make_shared<FastImagePackage>(ctx),
   };
 }

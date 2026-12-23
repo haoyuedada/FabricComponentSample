@@ -16,6 +16,7 @@ import { SmartRefreshPackage } from '@react-native-ohos/react-native-smartrefres
 import {ToolbarAndroidPackage} from '@react-native-ohos/toolbar-android/src/main/ets/ToolbarAndroidPackage';
 import {AsyncStoragePackage} from '@react-native-ohos/async-storage/ts';
 import { SvgPackage } from '@react-native-ohos/react-native-svg/ts';
+import {FastImagePackage} from '@react-native-ohos/react-native-fast-image/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -29,5 +30,6 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
     new ToolbarAndroidPackage(ctx),
     new AsyncStoragePackage(ctx),
     new SvgPackage(ctx),
+    new FastImagePackage(ctx)
   ];
 }

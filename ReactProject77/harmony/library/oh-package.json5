@@ -10,7 +10,7 @@
     "@pura/harmony-utils": "^1.2.6",
     "@react-native-ohos/react-native-gesture-handler": "file:../../node_modules/@react-native-ohos/react-native-gesture-handler/harmony/gesture_handler.har",
 //    "@react-native-ohos/react-native-reanimated": "file:../../node_modules/@react-native-ohos/react-native-reanimated/harmony/reanimated.har",
-    "@react-native-ohos/react-native-reanimated": "file:../libs/react_native_reanimated_didi.har",
+    "@react-native-ohos/react-native-reanimated": "file:../libs/react_native_reanimated_didi_fix1.har",
     "@react-native-ohos/react-native-safe-area-context": "file:../../node_modules/@react-native-ohos/react-native-safe-area-context/harmony/safe_area.har",
     "@react-native-ohos/react-native-mjrefresh": "file:../../node_modules/@react-native-ohos/react-native-mjrefresh/harmony/mjrefresh.har",
     "@react-native-ohos/react-native-screens": "file: ../../node_modules/@react-native-ohos/react-native-screens/harmony/screens.har",
@@ -19,6 +19,8 @@
     "@react-native-ohos/react-native-smart-refresh": "file:../libs/smart_refresh.har",
     "@react-native-ohos/toolbar-android": "file:../../node_modules/@react-native-ohos/toolbar-android/harmony/toolbar_android.har",
     "@react-native-ohos/async-storage": "file:../../node_modules/@react-native-ohos/async-storage/harmony/async_storage.har",
-    "@react-native-ohos/react-native-svg": "file:../../node_modules/@react-native-ohos/react-native-svg/harmony/svg.har"
+    "@react-native-ohos/react-native-svg": "file:../../node_modules/@react-native-ohos/react-native-svg/harmony/svg.har",
+    "@react-native-ohos/react-native-fast-image": "file:../../node_modules/@react-native-ohos/react-native-fast-image/harmony/fast_image.har",
+    "@ohos/imageknifepro": "1.0.10-rc.3"
   }
 }
